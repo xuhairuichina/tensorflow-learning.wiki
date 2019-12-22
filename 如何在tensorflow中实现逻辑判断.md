@@ -1,5 +1,5 @@
 **引言：**在tensorflow中实现一些逻辑判断的预计会有一些困难，在python中非常简单直观的逻辑，在tensor上操作有时候也会让人很抓狂。最近我就遇到这样的问题。感觉还是值得记录一下，供自己review，也供感兴趣的小伙伴参考。
-背景：
+## 背景：
 在tfmodel中希望加入一些约束处理，不影响模型训练，但在inference时对预测值进行后处理。
 用python简单描述如下：
 Cond_TH = 3 #条件阈值
@@ -15,7 +15,7 @@ else if cond_gap > 0.1:
   maks_th  >= 0.0019
 else if cond_gap > 0:
   maks_th  >= 0.002
-# 如上形成mask，然后再作用于最终结果，predict_score tensor对应的mask特征值大于maks_th，对应的predict_score值置为0
+按照以上逻辑生成mask，然后再作用于最终结果，predict_score tensor对应的mask特征值大于maks_th，对应的predict_score值置为0
 ## tensorflow中的实现：
 cond_th = tf.constant([3.2, 3.2, 3.2]) #
 cond_feedback = tf.constant([3.1, 3.2, 3.3])
